@@ -12,8 +12,12 @@ O logo do site (`egide-logo-header.png`) tem só 881 × 433 px, pouco para impre
 | `egide-logo-horizontal.png` / `.svg` | Logo horizontal, igual ao do site, 3000 × 1531 px | Site, cartões, assinaturas |
 | `egide-logo-horizontal-clara.png` / `.svg` | Horizontal para fundo azul | Fundos escuros |
 | `egide-cores.png` | Ficha com as cores da marca | Enviar para a gráfica ou designer |
+| `egide-instagram-azul.png` / `.svg` | Só o ícone, dourado sobre azul, 1080 × 1080 px | Foto de perfil do Instagram (recomendado) |
+| `egide-instagram-bege.png` / `.svg` | Só o ícone, dourado sobre bege, 1080 × 1080 px | Foto de perfil, versão clara |
 
 No SVG, cada parte é um grupo separado (`icone`, `faisca`, `palavra`, `tagline`). Se a gráfica fizer o dourado em **hot stamping** (dourado metálico), ela usa `icone`, `faisca` e `tagline` como faca do dourado e imprime `palavra` em azul.
+
+As fotos de perfil já vêm com margem para o recorte redondo do Instagram: o ícone inteiro aparece dentro do círculo.
 
 ## Cores
 
