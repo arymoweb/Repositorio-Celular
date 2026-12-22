@@ -1,0 +1,11 @@
+// Configuração do Estúdio Égide na Cloudflare (Workers + Workers AI, plano grátis)
+{
+  "name": "egide-estudio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // as páginas do app (public/) são servidas direto; /api/* cai no Worker
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  // acesso ao Workers AI (gera as imagens com FLUX.2 [klein] 4B)
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": true }
+}

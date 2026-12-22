@@ -1,0 +1,10 @@
+{
+  "name": "egide-estudio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "teste": "node dev/servidor-teste.mjs",
+    "publicar": "npx wrangler deploy",
+    "senha": "npx wrangler secret put SENHA"
+  }
+}
