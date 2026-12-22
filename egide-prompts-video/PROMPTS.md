@@ -42,6 +42,31 @@ AVOID: talking, lip movement, text, subtitles, logos, watermark, music, pearls, 
 
 ---
 
+## Versão realista (sem "cara de IA")
+
+O que entrega um vídeo de IA é a perfeição: pele de plástico, rosto de modelo de propaganda, luz de estúdio, casa impecável, movimentos grandes e mãos mexendo demais na joia. Esta versão faz o contrário: parece um vídeo gravado no celular por uma mulher comum e bonita, em casa.
+
+**Passo 1 · foto (imagem com referência).** Suba as duas fotos da cruz (`referencia/`) e use:
+
+```
+Use the necklace in the reference images exactly as it is: the same slender Latin cross, the same single row of small round black stones held by gold prongs, the same small gold bail and the same fine gold box chain. Do not add, remove or change any stones.
+
+Unretouched vertical 9:16 photo taken with an iPhone main camera at 1x, not a photoshoot. A Brazilian woman around 30, warm light-brown skin with real texture, visible pores, a few freckles and small imperfections, light everyday makeup, dark brown wavy hair with a few flyaway strands. She wears a simple ivory linen shirt open at the collar; the necklace rests on her skin just below the collarbones, sharp and clearly visible, the cross about 3 cm tall.
+She stands at home by a window in late-afternoon sun, body slightly turned, looking at the camera with a relaxed, natural half-smile, one hand lightly touching the chain near her collarbone.
+Background: a real, lived-in Brazilian apartment, slightly messy, a plant, a sofa with a throw blanket, out of focus.
+Phone-camera look: slight noise in the shadows, mild lens distortion, warm white balance, natural asymmetry, no beauty filter, no studio light, no glossy skin.
+```
+
+**Passo 2 · vídeo (anime a melhor foto).** Use a foto escolhida como primeiro quadro, 8 s, sem áudio:
+
+```
+Handheld iPhone video with natural micro-shake, as if filmed by a friend. She breathes and blinks naturally and keeps a soft smile with her mouth closed; she never speaks. Slowly, she lifts the cross with two fingertips a few centimeters toward the camera and tilts it, so the gold catches the window light, then lets it rest back on her chest, glances away for a second and looks back at the camera. In the last two seconds the camera drifts closer to the necklace. Small, realistic movements only. The necklace keeps exactly the same shape, stones and chain in every frame.
+```
+
+**Na edição:** corte para 5 a 7 s, ponha o seu áudio e uma legenda, e acrescente um pouco de granulação no CapCut. A sua voz real ajuda muito a tirar a sensação de IA.
+
+---
+
 ## Uma cena por dia (troque só SETTING e ACTION)
 
 Mantenha **SUBJECT**, **JEWELRY**, **CAMERA AND LOOK** e **AVOID** iguais ao prompt principal. Assim a joia e a modelo ficam consistentes e cada dia tem um vídeo diferente.
