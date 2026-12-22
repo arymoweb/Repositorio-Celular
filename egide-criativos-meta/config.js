@@ -23,21 +23,15 @@ const LEGENDA = {
   troca: { 30: 'aqui 👇', 9: 'lindas!' },
 };
 
-// Vitrine do modelo 3 (joias do site que aparecem depois do colar)
-const VITRINE = [
-  { nome: 'Colar Fé que Brilha', img: '../egide-sorteio-natal/assets/joias/colar-fe-cravejado-zirconia.png', corrente: true },
-  { nome: 'Colar São Miguel Arcanjo', img: '../egide-sorteio-natal/assets/joias/colar-medalha-sao-miguel-arcanjo.png', corrente: true },
-  { nome: 'Colar Cruz Radiante', img: '../egide-sorteio-natal/assets/joias/colar-cruz-cravejada-prata-925.png', corrente: true },
-];
 
-// Os 4 modelos (um MP4 9:16 e um 4:5 para cada)
+// Os 4 modelos (um MP4 9:16 e um 4:5 para cada). O vídeo da apresentadora é sempre o mesmo,
+// inteiro e em tela cheia; cada modelo muda só as animações por cima.
 const CRIATIVOS = [
-  { arquivo: 'm1-ugc-nativo', modelo: 'nativo', capa: 6.6 },
-  { arquivo: 'm2-oferta-natal', modelo: 'oferta', capa: 7.2 },
-  { arquivo: 'm3-ugc-vitrine', modelo: 'hibrido', capa: 6.4 },
-  { arquivo: 'm4-presente-com-significado', modelo: 'moldura', capa: 8.8 },
+  { arquivo: 'm1-produto-em-destaque', modelo: 'etiqueta', capa: 7.6 },
+  { arquivo: 'm2-oferta-natal', modelo: 'oferta', capa: 8.6 },
+  { arquivo: 'm3-detalhes-da-joia', modelo: 'detalhes', capa: 8.4 },
+  { arquivo: 'm4-presente-com-significado', modelo: 'presente', capa: 1.6 },
 ];
 
-// O vídeo da apresentadora parece ter sido gerado por IA (nome do arquivo original).
-// Uma linha discreta avisa isso no rodapé do vídeo. Deixe '' para não mostrar.
-const AVISO_IA = 'Vídeo criado com inteligência artificial';
+// Linha opcional de aviso no rodapé (ex.: 'Imagens ilustrativas'). Deixe '' para não mostrar.
+const AVISO_IA = '';

@@ -8,37 +8,37 @@ Os textos de cada anúncio, o plano de teste e as fontes da pesquisa estão em [
 
 | Criativo | 9:16 (Reels e Stories) | 4:5 (Feed) | Capa |
 |----------|------------------------|------------|------|
-| 1 · UGC nativo | `m1-ugc-nativo-9x16.mp4` | `m1-ugc-nativo-4x5.mp4` | `m1-ugc-nativo-capa.jpg` |
+| 1 · Produto em destaque | `m1-produto-em-destaque-9x16.mp4` | `m1-produto-em-destaque-4x5.mp4` | `m1-produto-em-destaque-capa.jpg` |
 | 2 · Oferta de Natal | `m2-oferta-natal-9x16.mp4` | `m2-oferta-natal-4x5.mp4` | `m2-oferta-natal-capa.jpg` |
-| 3 · Híbrido UGC + vitrine | `m3-ugc-vitrine-9x16.mp4` | `m3-ugc-vitrine-4x5.mp4` | `m3-ugc-vitrine-capa.jpg` |
+| 3 · Detalhes da joia | `m3-detalhes-da-joia-9x16.mp4` | `m3-detalhes-da-joia-4x5.mp4` | `m3-detalhes-da-joia-capa.jpg` |
 | 4 · Presente com significado | `m4-presente-com-significado-9x16.mp4` | `m4-presente-com-significado-4x5.mp4` | `m4-presente-com-significado-capa.jpg` |
 
-- 9:16: 1080 × 1920. 4:5: 1080 × 1350. Ambos em 30 fps, H.264, com a voz original.
-- O 4:5 é o recorte central do 9:16 (y = 285 a 1635), então nada do texto se perde no recorte.
-- Títulos, legendas e botões ficam entre y = 300 e y = 1600, fora das faixas de cima (≈ 14%) e de baixo (≈ 17%) onde o Reels põe nome do perfil, legenda e botão. Só a linha pequena do aviso de IA fica em y ≈ 1610.
-- O vídeo original tem 15 s; cada criativo termina com um cartão final de 1,5 a 1,9 s com a oferta e o site.
+- 9:16: 1080 × 1920. 4:5: 1080 × 1350. Ambos com 15 s, 30 fps, H.264 e a voz original.
+- **A apresentadora fica sempre inteira, em tela cheia.** Não há moldura, tela dividida nem cartão final por cima dela: cada modelo muda só as animações sobrepostas. Os closes no colar são do próprio vídeo original.
+- O 4:5 é renderizado à parte, com posições próprias: a janela começa em y = 180 do quadro 9:16 para não cortar a cabeça.
+- No 9:16, títulos ficam a partir de y = 284 (fora dos 14% de cima). A legenda fica em y ≈ 1290 e o cartão de compra termina em y ≈ 1540, logo abaixo da mão dela, que aponta para ele no "o link tá aqui".
 
 ## O que tem em cada um
 
-1. **UGC nativo:** zoom rápido no começo, adesivo "POV: você achou o presente de Natal perfeito 🕊️", legenda palavra por palavra no estilo CapCut, etiqueta "Colar Pentecostes · R$ 129,90" que segue o pingente quando ela mostra o colar, pílula com o site e cartão branco com o brinde.
-2. **Oferta de Natal:** faixa vinho "Ganhe um brinco de brinde · acima de R$ 100 · até 25/12" (sai nos closes para não cobrir o rosto), cartão de preço preso ao pingente, selo "+ brinco de brinde", botão "Compre no site" e cartão final com cupom PRIMEIRA10, frete grátis e garantia.
-3. **Híbrido:** gancho UGC, mergulho no pingente e vitrine de estúdio com a foto do produto, três detalhes com linhas douradas, "Símbolo do Espírito Santo", troca rápida por outras 3 joias ("+ de 40 joias de fé no site") e volta para a apresentadora no "Conheçam a Égide".
-4. **Presente com significado:** fundo azul da marca, título "O presente de Natal que fala de fé", vídeo dentro do arco da logo (o enquadramento desce até o pingente nos closes), selos de confiança e cartão final com a caixinha Égide.
+1. **Produto em destaque:** gancho "POV: você achou o presente perfeito", etiqueta de vidro com foto, nome e preço que segue o pingente nos closes (com ponto e fio), legenda palavra a palavra e cartão "Comprar" no fim.
+2. **Oferta de Natal:** faixa vinho "Brinco de brinde acima de R$ 100 · só até 25/12" no começo e no fim, cartão de preço preso ao pingente com a pílula "+ brinco de brinde" e cartão final com o cupom PRIMEIRA10.
+3. **Detalhes da joia:** gancho "Cada detalhe tem um significado", três rótulos com fio dourado presos à joia ("Banho de ouro 24k", "Zircônias cravejadas", "Pomba do Espírito Santo") e cartão final com 4 joias do site e "Ver todas".
+4. **Presente com significado:** gancho "O presente de Natal que fala de fé", 4 selos (ouro 24k, garantia de 2 anos, antialérgica, caixinha de presente) e cartão final com a foto da caixinha Égide.
 
 ## Como mudar e gerar de novo
 
-Quase tudo se muda em `config.js`: preço e nome do produto, texto da oferta, prazo, cupom, imagem do brinco de brinde, as joias da vitrine do M3 e o aviso de IA (`AVISO_IA`).
+Quase tudo se muda em `config.js`: preço e nome do produto, texto da oferta, prazo, cupom, legenda e uma linha opcional de aviso no rodapé (`AVISO_IA`, hoje vazia).
 
 ```bash
 # na raiz do repositório
 node egide-criativos-meta/render.cjs                         # os 4 criativos (9:16, 4:5 e capa)
 node egide-criativos-meta/render.cjs oferta                  # só os que têm "oferta" no nome
-node egide-criativos-meta/render.cjs --quadros 1,6.5,15.8 m3 # só imagens de conferência em videos/quadros
+node egide-criativos-meta/render.cjs --quadros 1,6.5,14 m3   # só imagens de conferência em videos/quadros (--45 para o 4:5)
 ```
 
 Precisa de Node.js, Playwright (Chromium) e ffmpeg. Na primeira vez, o script extrai os quadros do vídeo original para `quadros-fonte/` (fica fora do git).
 
-Para ver um criativo no navegador, sirva a raiz do repositório (por exemplo `npx serve .`) e abra `egide-criativos-meta/criativo.html?criativo=m2-oferta-natal`. Com `&t=9` ele mostra um quadro parado.
+Para ver um criativo no navegador, sirva a raiz do repositório (por exemplo `npx serve .`) e abra `egide-criativos-meta/criativo.html?criativo=m2-oferta-natal`. Com `&t=9` ele mostra um quadro parado e com `&formato=4x5` mostra o Feed.
 
 ## Arquivos
 
@@ -46,4 +46,5 @@ Para ver um criativo no navegador, sirva a raiz do repositório (por exemplo `np
 - `config.js`: textos, preços e oferta.
 - `dados-video.js`: as palavras faladas com o tempo de cada uma (transcrição com Whisper) e a posição do pingente quadro a quadro (rastreamento com OpenCV).
 - `render.cjs`: gera os MP4.
-- Joias, logo e fontes vêm de `../egide-sorteio-natal/assets/`.
+- `assets/miniaturas/`: os pingentes recortados que aparecem nas etiquetas e cartões.
+- Fontes e a foto da caixinha vêm de `../egide-sorteio-natal/assets/`; a logo vem de `../egide-marca/`.

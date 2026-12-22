@@ -1,10 +1,10 @@
 // Gera os criativos Meta Ads da Égide a partir do vídeo UGC.
-// Saída por criativo: 9:16 (1080 × 1920, Reels/Stories), 4:5 (1080 × 1350, Feed) e uma capa.
+// Saída por criativo: 9:16 (1080 × 1920, Reels/Stories), 4:5 (1080 × 1350, Feed, com layout próprio) e uma capa.
 // Precisa de Node.js, Playwright (Chromium) e ffmpeg.
 //
 //   node egide-criativos-meta/render.cjs                        os 4 criativos
 //   node egide-criativos-meta/render.cjs oferta                 só os que contêm "oferta" no nome
-//   node egide-criativos-meta/render.cjs --quadros 1,6.5,9 m1   só imagens de conferência
+//   node egide-criativos-meta/render.cjs --quadros 1,6.5,9 m1   só imagens de conferência (acrescente --45 para o 4:5)
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -17,12 +17,13 @@ const SAIDA = path.join(PASTA, 'videos');
 const FONTE = path.join(PASTA, 'fonte', 'ugc-colar-pentecostes.mp4');
 const QUADROS = path.join(PASTA, 'quadros-fonte');
 const FPS = 30;
-const CORTE_45 = 'crop=1080:1350:0:285'; // faixa central do 9:16 que vira 4:5
 
 const args = process.argv.slice(2);
 let quadros = null;
 const qi = args.indexOf('--quadros');
 if (qi >= 0) { quadros = args[qi + 1].split(',').map(Number); args.splice(qi, 2); }
+const so45 = args.includes('--45');
+if (so45) args.splice(args.indexOf('--45'), 1);
 const filtro = args[0] || '';
 
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png',
@@ -67,55 +68,56 @@ function lerCriativos() {
   const lista = lerCriativos().filter((c) => c.arquivo.includes(filtro));
 
   for (const c of lista) {
-    const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-    page.on('pageerror', (e) => console.error(`[${c.arquivo}] erro na página:`, e.message));
-    await page.goto(`${base}?criativo=${c.arquivo}&render=1`);
-    await page.waitForFunction(() => document.documentElement.dataset.pronto === '1');
-    const dur = await page.evaluate(() => window.DURACAO);
-    const palco = await page.$('#palco');
+    for (const fmt of quadros ? [so45 ? '4x5' : '9x16'] : ['9x16', '4x5']) {
+      const alt = fmt === '4x5' ? 1350 : 1920;
+      const page = await browser.newPage({ viewport: { width: 1080, height: alt }, deviceScaleFactor: 1 });
+      page.on('pageerror', (e) => console.error(`[${c.arquivo}] erro na página:`, e.message));
+      await page.goto(`${base}?criativo=${c.arquivo}&formato=${fmt}&render=1`);
+      await page.waitForFunction(() => document.documentElement.dataset.pronto === '1');
+      const dur = await page.evaluate(() => window.DURACAO);
+      const palco = await page.$('#palco');
 
-    if (quadros) {
-      const dir = path.join(SAIDA, 'quadros');
-      fs.mkdirSync(dir, { recursive: true });
-      for (const t of quadros) {
-        await page.evaluate((t) => window.renderAt(t), t);
-        await palco.screenshot({ path: path.join(dir, `${c.arquivo}-${String(t).replace('.', '_')}s.jpg`), type: 'jpeg', quality: 85 });
+      if (quadros) {
+        const dir = path.join(SAIDA, 'quadros');
+        fs.mkdirSync(dir, { recursive: true });
+        for (const t of quadros) {
+          await page.evaluate((t) => window.renderAt(t), t);
+          await palco.screenshot({ path: path.join(dir, `${c.arquivo}-${fmt}-${String(t).replace('.', '_')}s.jpg`), type: 'jpeg', quality: 85 });
+        }
+        console.log(`${c.arquivo} ${fmt}: quadros ${quadros.join(', ')}`);
+        await page.close();
+        continue;
       }
-      console.log(`${c.arquivo}: quadros ${quadros.join(', ')}`);
+
+      const total = Math.round(dur * FPS);
+      const mp4 = path.join(SAIDA, `${c.arquivo}-${fmt}.mp4`);
+      // vídeo vem do navegador; o áudio (voz original) vem do arquivo-fonte
+      const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
+        '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
+        '-i', FONTE,
+        '-map', '0:v', '-map', '1:a', '-af', 'apad,afade=t=out:st=' + (dur - 0.3).toFixed(2) + ':d=0.3', '-t', dur.toFixed(3),
+        '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
+        '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const fim = new Promise((ok, err) => ff.on('close', (k) => (k === 0 ? ok() : err(new Error('ffmpeg ' + k)))));
+
+      const t0 = Date.now();
+      for (let i = 0; i < total; i++) {
+        await page.evaluate((t) => window.renderAt(t), i / FPS);
+        const buf = await palco.screenshot({ type: 'jpeg', quality: 95 });
+        if (!ff.stdin.write(buf)) await new Promise((ok) => ff.stdin.once('drain', ok));
+        if (i % 90 === 0) process.stdout.write(`\r${c.arquivo} ${fmt}: ${i}/${total}`);
+      }
+      ff.stdin.end();
+      await fim;
+
+      if (fmt === '9x16') {
+        // capa (quadro de destaque) para usar como thumbnail
+        await page.evaluate((t) => window.renderAt(t), c.capa || 6.5);
+        await palco.screenshot({ path: path.join(SAIDA, `${c.arquivo}-capa.jpg`), type: 'jpeg', quality: 92 });
+      }
+      console.log(`\r${c.arquivo} ${fmt}: ${total} quadros, ${dur}s → ${path.relative(process.cwd(), mp4)} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
       await page.close();
-      continue;
     }
-
-    const total = Math.round(dur * FPS);
-    const mp4 = path.join(SAIDA, `${c.arquivo}-9x16.mp4`);
-    // vídeo vem do navegador; o áudio (voz original) vem do arquivo-fonte, completado com silêncio no cartão final
-    const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
-      '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-i', FONTE,
-      '-map', '0:v', '-map', '1:a', '-af', 'apad,afade=t=out:st=' + (15.04 - 0.25).toFixed(2) + ':d=0.25', '-t', dur.toFixed(3),
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-      '-r', String(FPS), '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
-    const fim = new Promise((ok, err) => ff.on('close', (k) => (k === 0 ? ok() : err(new Error('ffmpeg ' + k)))));
-
-    const t0 = Date.now();
-    for (let i = 0; i < total; i++) {
-      await page.evaluate((t) => window.renderAt(t), i / FPS);
-      const buf = await palco.screenshot({ type: 'jpeg', quality: 95 });
-      if (!ff.stdin.write(buf)) await new Promise((ok) => ff.stdin.once('drain', ok));
-      if (i % 90 === 0) process.stdout.write(`\r${c.arquivo}: ${i}/${total}`);
-    }
-    ff.stdin.end();
-    await fim;
-
-    // versão 4:5 para o Feed: recorte central, áudio copiado
-    ffmpeg(['-i', mp4, '-vf', CORTE_45, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-profile:v', 'high',
-      '-c:a', 'copy', '-movflags', '+faststart', path.join(SAIDA, `${c.arquivo}-4x5.mp4`)]);
-
-    // capa (quadro de destaque) para usar como thumbnail
-    await page.evaluate((t) => window.renderAt(t), c.capa || 6.5);
-    await palco.screenshot({ path: path.join(SAIDA, `${c.arquivo}-capa.jpg`), type: 'jpeg', quality: 92 });
-    console.log(`\r${c.arquivo}: ${total} quadros, ${dur}s → ${path.relative(process.cwd(), mp4)} + 4x5 (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
-    await page.close();
   }
   await browser.close();
   srv.close();

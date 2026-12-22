@@ -1,26 +1,26 @@
-# Égide · textos dos anúncios (Meta Ads)
+# Égide · textos e campanhas dos anúncios (Meta Ads)
 
-São 4 criativos feitos a partir do mesmo vídeo UGC do Colar Pentecostes. Cada um segue um formato que aparece muito entre anúncios de joias que escalam:
+São 4 criativos feitos com o mesmo vídeo do Colar Pentecostes. A apresentadora aparece **inteira, em tela cheia, do começo ao fim**; cada modelo muda só as animações por cima (títulos, etiquetas que seguem o pingente, selos e cartão de compra).
 
-| # | Arquivo | Formato | Para quem |
-|---|---------|---------|-----------|
-| 1 | `m1-ugc-nativo` | UGC nativo: parece post orgânico, com legenda estilo CapCut, adesivo "POV" e etiqueta de produto | Público frio (topo de funil) |
-| 2 | `m2-oferta-natal` | UGC + faixa de oferta: brinde em destaque, preço preso ao colar, cupom e frete no final | Público frio e remarketing |
-| 3 | `m3-ugc-vitrine` | Híbrido: gancho UGC → vitrine de estúdio (detalhes, significado, outras joias) → fechamento UGC | Público frio |
-| 4 | `m4-presente-com-significado` | Moldura da marca: vídeo dentro do arco da logo, "presente que fala de fé" e selos de confiança | Remarketing e quem procura presente |
+| # | Arquivo | O que aparece por cima | Funil |
+|---|---------|------------------------|-------|
+| 1 | `m1-produto-em-destaque` | Gancho "POV: você achou o presente perfeito", etiqueta com preço que segue o pingente e cartão "Comprar" | Público frio |
+| 2 | `m2-oferta-natal` | Faixa vinho "Brinco de brinde acima de R$ 100", preço preso ao colar e cartão com o cupom | Frio + remarketing |
+| 3 | `m3-detalhes-da-joia` | "Cada detalhe tem um significado", 3 rótulos com fio dourado na joia e vitrine de outras joias | Público frio |
+| 4 | `m4-presente-com-significado` | "O presente de Natal que fala de fé", 4 selos de confiança e a caixinha Égide | Remarketing + quem presenteia |
 
-Todos têm a voz original do vídeo. Cada criativo tem dois arquivos: **9:16** (Reels e Stories) e **4:5** (Feed). No Gerenciador de Anúncios, use "Personalizar mídia por posicionamento" para subir os dois no mesmo anúncio.
+Todos têm a voz original e legenda palavra a palavra. Cada criativo tem dois arquivos com layout próprio: **9:16** (Reels e Stories) e **4:5** (Feed). No Gerenciador de Anúncios, suba os dois no mesmo anúncio em "Personalizar mídia por posicionamento".
 
 Itens entre [colchetes] são decisões suas: confira antes de publicar.
 
 ---
 
-## 1 · UGC nativo (`m1-ugc-nativo`)
+## 1 · Produto em destaque (`m1-produto-em-destaque`)
 
 **Texto principal**
 > Achei o presente de Natal que fala mais que mil palavras 🕊️
 >
-> O Colar Pentecostes tem a pomba do Espírito Santo com banho de ouro 24k e chega na caixinha da Égide, pronto para presentear.
+> O Colar Pentecostes tem a pomba do Espírito Santo cravejada de zircônias, banho de ouro 24k e chega na caixinha da Égide, pronto para presentear.
 >
 > 🎁 Até 25/12, compras acima de R$ 100 ganham um brinco de brinde.
 
@@ -29,6 +29,13 @@ Itens entre [colchetes] são decisões suas: confira antes de publicar.
 **Botão:** Comprar agora
 **Link:** egidejoias.com.br/products/[link do Colar Pentecostes]
 
+**Modelo de campanha: vendas para público frio**
+- **Objetivo:** Vendas, evento de conversão **Compra**.
+- **Público:** amplo (Advantage+). Brasil, mulheres de 22 a 55 anos como sugestão de público, sem travar interesses.
+- **Posicionamentos:** Advantage+ (Reels, Stories e Feed).
+- **Orçamento:** R$ 30 a R$ 50 por dia no conjunto, rodando 3 a 4 dias sem mexer.
+- **Destino:** página do produto, que converte mais que a página inicial.
+
 ## 2 · Oferta de Natal (`m2-oferta-natal`)
 
 **Texto principal**
@@ -36,7 +43,7 @@ Itens entre [colchetes] são decisões suas: confira antes de publicar.
 >
 > ✨ Joias de fé com banho de ouro 24k e prata 925
 > ✨ Garantia de 2 anos
-> ✨ Envio em 1 dia útil, na caixinha da Égide
+> ✨ Chegam na caixinha da Égide, prontas para presentear
 > ✨ 10% OFF na primeira compra com o cupom PRIMEIRA10
 >
 > A Égide é uma marca nova, que nasceu para levar fé no peito de quem você ama.
@@ -46,7 +53,14 @@ Itens entre [colchetes] são decisões suas: confira antes de publicar.
 **Botão:** Comprar agora
 **Link:** egidejoias.com.br
 
-## 3 · Híbrido UGC + vitrine (`m3-ugc-vitrine`)
+**Modelo de campanha: oferta relâmpago, de agora até 25/12**
+- **Objetivo:** Vendas, evento **Compra**.
+- **Conjunto A (frio):** público amplo, como no M1.
+- **Conjunto B (remarketing):** quem visitou o site nos últimos 30 dias, quem interagiu com o Instagram nos últimos 60 dias e quem assistiu 50% de qualquer vídeo da Égide.
+- **Orçamento:** concentre verba, porque a oferta tem prazo: R$ 50 a R$ 80 por dia no total, metade em cada conjunto.
+- **Depois de 25/12:** desligue o anúncio ou troque a faixa para "Brinde de lançamento" no `config.js` (`OFERTA`) e renderize de novo.
+
+## 3 · Detalhes da joia (`m3-detalhes-da-joia`)
 
 **Texto principal**
 > Mais de 40 joias de fé para presentear quem você ama 🙏
@@ -59,8 +73,14 @@ Itens entre [colchetes] são decisões suas: confira antes de publicar.
 
 **Título:** Joias de fé com garantia de 2 anos
 **Descrição:** + brinco de brinde acima de R$ 100
-**Botão:** Comprar agora
+**Botão:** Ver mais
 **Link:** egidejoias.com.br/collections/[coleção principal]
+
+**Modelo de campanha: descoberta da marca (público frio)**
+- **Objetivo:** Vendas, evento **Compra**, no mesmo conjunto amplo do M1. Assim os dois competem e o Meta entrega mais verba para o que vende.
+- **Público:** amplo (Advantage+). Se quiser testar interesse, crie um segundo conjunto com "Igreja Católica", "Terço" e "Joias".
+- **Orçamento:** dentro dos R$ 30 a R$ 50 por dia do conjunto frio.
+- **Destino:** a coleção, porque o vídeo termina mostrando outras joias.
 
 ## 4 · Presente com significado (`m4-presente-com-significado`)
 
@@ -78,26 +98,37 @@ Itens entre [colchetes] são decisões suas: confira antes de publicar.
 **Botão:** Comprar agora
 **Link:** egidejoias.com.br
 
+**Modelo de campanha: quem vai presentear + remarketing**
+- **Objetivo:** Vendas, evento **Compra**.
+- **Conjunto A (presenteadores):** homens e mulheres de 25 a 60 anos, interesses "Presentes", "Natal" e "Igreja Católica". Aqui o público é de quem compra para a esposa, a mãe ou a madrinha.
+- **Conjunto B (remarketing):** o mesmo público quente do M2. Coloque o M4 junto com o M2 nesse conjunto.
+- **Orçamento:** R$ 20 a R$ 40 por dia.
+
 ---
 
-## Como testar (sugestão)
+## Estrutura sugerida (tudo junto)
 
-1. **Campanha de Vendas**, evento de conversão **Compra**. Confirme que o pixel e a API de Conversões estão ligados no app "Facebook & Instagram" da Shopify.
-2. **Teste dos 4 criativos:** um conjunto de anúncios com público amplo (Brasil, público Advantage+), com os 4 anúncios dentro, por 3 a 4 dias sem mexer. Comece com um orçamento que você consiga manter, por exemplo R$ 40 a R$ 60 por dia.
-3. **O que olhar em cada criativo:**
-   - *Taxa de gancho* = reproduções de 3 segundos ÷ impressões. Mostra se o começo segura a pessoa.
-   - *Taxa de retenção* = ThruPlays ÷ reproduções de 3 segundos. Mostra se o meio do vídeo prende.
-   - *CTR no link*, *custo por clique*, *adições ao carrinho* e, principalmente, *custo por compra*.
-4. **Depois do teste:** desligue os criativos com custo por compra alto e coloque mais verba nos que vendem.
-5. **Remarketing:** crie um conjunto para quem assistiu 50% dos vídeos ou visitou o site nos últimos 7 dias, com o **M2 (oferta)** e o **M4 (presente)**.
-6. **Prazo:** a oferta termina em 25/12. Se os Correios não entregarem a tempo em alguma região, diga isso no texto, por exemplo "[peça até X/12 para receber antes do Natal]".
+| Campanha | Conjunto | Anúncios | Verba por dia |
+|----------|----------|----------|---------------|
+| Vendas · Égide | Frio amplo | M1, M3, M2 | R$ 40 a R$ 60 |
+| Vendas · Égide | Remarketing (site 30 dias, Instagram 60 dias, vídeo 50%) | M2, M4 | R$ 20 a R$ 30 |
+| Vendas · Égide | Presenteadores | M4, M1 | R$ 20 |
+
+Antes de começar, confira se o pixel e a API de Conversões estão ligados no app "Facebook & Instagram" da Shopify.
+
+**O que olhar depois de 3 a 4 dias:**
+- *Taxa de gancho* = reproduções de 3 segundos ÷ impressões. Mostra se o começo segura a pessoa.
+- *Taxa de retenção* = ThruPlays ÷ reproduções de 3 segundos. Mostra se o meio do vídeo prende.
+- *CTR no link*, *adições ao carrinho* e, principalmente, *custo por compra*.
+
+Desligue os criativos com custo por compra alto e coloque mais verba nos que vendem.
 
 ## Cuidados
 
+- **Prazo do Natal:** a oferta termina em 25/12. Se a entrega não chegar antes do Natal em alguma região, diga isso no texto, por exemplo "[peça até X/12 para receber antes do Natal]".
 - **Garantias e promessas:** use só o que a loja garante (banho de ouro 24k, garantia de 2 anos, antialérgica). Evite "não escurece" ou "dura para sempre": esse tipo de frase gera reclamação e pode reprovar o anúncio.
-- **Brinco de brinde:** a imagem do cartão final do M2 é ilustrativa (brinco de coração da loja). Se o brinde for outro modelo, troque `BRINCO_BRINDE` no `config.js`.
-- **Cupom PRIMEIRA10 e prazo 25/12:** confirme na Shopify que estão ativos antes de subir o M2.
-- **Vídeo feito com IA:** a apresentadora parece gerada por IA. Os vídeos trazem uma linha discreta "Vídeo criado com inteligência artificial". Não diga no texto que é uma cliente real: o Código do CONAR pede que depoimentos sejam verdadeiros. Para tirar o aviso, deixe `AVISO_IA = ''` no `config.js`.
+- **Cupom PRIMEIRA10:** confirme na Shopify que está ativo antes de subir o M2.
+- **Apresentadora:** o aviso de IA saiu do vídeo, como pedido. Não apresente a apresentadora como cliente real no texto ou nos comentários: o CONAR pede que depoimentos sejam verdadeiros. O Meta também pode pôr sozinho a etiqueta "Informações de IA" no anúncio. Para voltar o aviso, preencha `AVISO_IA` no `config.js`.
 
 ## Fontes da pesquisa
 
