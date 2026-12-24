@@ -1,5 +1,7 @@
 # Égide · prompts de vídeo (mulher mostrando a joia, sem fala)
 
+> **Novo:** prompts em português para o **Muse** (Meta), um para cada joia, com as fotos de referência para subir junto, em [`muse/`](muse/PROMPTS-MUSE.md).
+
 Prompts para gerar vídeos curtos com IA (Veo, Kling, Sora, Higgsfield e parecidos) de uma mulher brasileira mostrando a joia, **sem falar**. Depois é só colocar o seu áudio original por cima.
 
 Joia de exemplo: **Colar Cruz Contraste** (egidejoias.com.br/products/colar-cruz-pedras-negras): cruz dourada cravejada de **pedras pretas**, banho de ouro 24k, corrente veneziana. As fotos da peça estão em [`referencia/`](referencia/).
