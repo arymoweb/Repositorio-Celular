@@ -27,16 +27,24 @@ const b64 = (f) => fs.readFileSync(f).toString('base64');
   h = h.replace('{{FOLHAS}}', () => folhas.join('\n'));
 
   const cenas = require('./cenas.cjs');
+  const altFoto = {
+    'hero': 'Mulher acordada de madrugada, preocupada, com a mão no peito',
+    'dor-1': 'Mãos conferindo uma cartela de comprimidos sob a luz do abajur',
+    'dor-2': 'Gaveta aberta e bagunçada, com papéis, caixas e cartelas de remédio misturados',
+    'dor-3': 'Homem confuso, com a mão na cabeça, diante de caixas de remédio, e a mãe esperando ao fundo',
+    'dor-4': 'Mulher no balcão do hospital procurando algo na bolsa enquanto a enfermeira espera a resposta',
+    'dor-5': 'Mulher e a mãe idosa na consulta, sem lembrar o que perguntar ao médico',
+  };
   for (const n of Object.keys(cenas)) {
-    const f = foto(n), alt = cenas[n].match(/aria-label="([^"]+)"/)[1];
-    const v = f ? `<img alt="${alt}" src="${await webp(f, n === 'hero' ? 1100 : 800, .7)}">` : cenas[n];
+    const f = foto(n), alt = altFoto[n];
+    const v = f ? `<img alt="${alt}" src="${await webp(f, n === 'hero' ? 1000 : 760, .66)}">` : cenas[n];
     h = h.replace(`{{CENA:${n}}}`, () => v);
   }
   h = h.replace('{{GELADEIRA}}', '<div class="quadro geladeira"><div class="folha f03" role="img" aria-label="Ficha de emergência preenchida, presa na geladeira com um ímã"></div><div class="ima"></div></div>');
   const irmao = foto('resolucao-3'), filha = foto('resolucao-1');
-  const fotoIrmao = irmao ? `<img alt="Irmão seguindo a ficha com calma, ao lado da mãe" src="${await webp(irmao, 900, .7)}">` : '';
-  h = h.replace('{{IRMAO}}', () => `<div class="quadro q-sol">${fotoIrmao}<div class="folha f15" role="img" aria-label="Página do substituto preenchida, com remédios, comida e o que acalma"></div></div>`);
-  const fotoFilha = filha ? `<img class="larga" alt="Filha sorrindo com a pasta de fichas aberta, a mãe ao fundo na cozinha" src="${await webp(filha, 1200, .7)}">` : '';
+  const fotoIrmao = irmao ? `<img alt="Irmão seguindo a ficha com calma, ao lado da mãe" src="${await webp(irmao, 860, .68)}">` : '';
+  h = h.replace('{{IRMAO}}', () => `<div class="quadro q-sol${irmao ? ' foto' : ''}">${fotoIrmao}<div class="folha f15" role="img" aria-label="Página do substituto preenchida, com remédios, comida e o que acalma"></div></div>`);
+  const fotoFilha = filha ? `<img class="larga" alt="Filha sorrindo com a pasta de fichas aberta, a mãe ao fundo na cozinha" src="${await webp(filha, 1100, .7)}">` : '';
   h = h.replace('{{FILHA}}', () => fotoFilha);
 
   const itens = [

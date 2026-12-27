@@ -71,8 +71,10 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:4px solid #7F
 .geladeira .folha{width:55%;left:5%;top:9%;transform:rotate(-1.5deg)}
 .ima{position:absolute;left:46%;top:6%;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#EBA48D,#C0654B);box-shadow:0 5px 8px #0004}
 .quadro>img{width:100%;height:100%;object-fit:cover}
-.quadro>img+.folha{width:36%;left:auto;right:5%;top:auto;bottom:5%;transform:rotate(3deg)}
-.larga{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;margin-top:32px}
+.quadro.foto{aspect-ratio:4/3}.quadro.foto .folha{width:27%;left:5%;top:7%;transform:rotate(-3deg)}
+.larga{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 90%;border-radius:20px}
+.abre{display:grid;gap:26px;align-items:center}
+.video img{object-position:50% 8%}
 .meio{margin:34px auto 0;max-width:520px}
 
 .dentro{background:var(--bruma)}
@@ -132,7 +134,7 @@ footer p+p{margin-top:12px}footer a{color:#E8EFE4}footer b{color:#fff}
  .hero{grid-template-columns:1fr 1.12fr;column-gap:56px;align-items:center;padding-top:28px}.hero .video{grid-column:2;grid-row:1/3}.hero .txt{align-self:end}.hero .acao{align-self:start}
  .dores{grid-template-columns:repeat(6,1fr);gap:44px 32px}.dores li{grid-column:span 2}.dores li:nth-child(-n+2){grid-column:span 3}
  .virada{grid-template-columns:1.1fr 1fr;column-gap:60px}
- .res{gap:80px}.res article{grid-template-columns:1fr 1fr;column-gap:64px}.res article:nth-child(even) .quadro{order:2}
+ .abre{grid-template-columns:1fr 1.35fr;column-gap:56px}.res{gap:80px;margin-top:80px}.res article{grid-template-columns:1fr 1fr;column-gap:64px}.res article:nth-child(even) .quadro{order:2}
  .caixa{grid-template-columns:1fr 1fr;column-gap:52px;align-items:center}.garantia{grid-column:1/-1}
  .final{grid-template-columns:1fr 1fr;column-gap:60px}
  .barra{display:none}footer{padding-block:40px!important}
@@ -180,8 +182,8 @@ footer p+p{margin-top:12px}footer a{color:#E8EFE4}footer b{color:#fff}
 </section>
 
 <section class="faixa">
-  <h2>Os mesmos dias, com tudo anotado</h2>
-  {{FILHA}}
+  <div class="abre"><div><h2>Os mesmos dias, com tudo anotado</h2>
+    <p class="lead" style="margin-top:14px">Fica tudo na pasta, à vista de quem mora na casa. Você deixa de ser a única que sabe.</p></div>{{FILHA}}</div>
   <div class="res">
     <article><div class="quadro q-verde"><div class="folha f06" role="img" aria-label="Controle semanal de doses preenchido, com as caixinhas marcadas de segunda a quinta"></div></div><div><h3>Deu o remédio, marcou. Bateu a dúvida, olhou.</h3><p>Uma caixinha para a manhã, uma para a tarde e uma para a noite, de segunda a domingo. A resposta fica no papel, e você volta a dormir.</p></div></article>
     <article>{{GELADEIRA}}<div><h3>A emergência está na porta da geladeira</h3><p>Nome, alergias, remédios, doenças, telefones e endereço em uma página. Quem estiver em casa entrega a folha e não precisa lembrar de nada no susto.</p></div></article>
@@ -247,7 +249,7 @@ footer p+p{margin-top:12px}footer a{color:#E8EFE4}footer b{color:#fff}
 
 <footer class="faixa">
   <p><b>Cuidando em Casa</b></p>
-  <p>Material de organização. Não substitui orientação médica, diagnóstico nem tratamento. Em emergência, ligue 192 (SAMU).</p>
+  <p>Material de organização. Não substitui orientação médica, diagnóstico nem tratamento. Em emergência, ligue 192 (SAMU). As pessoas das fotos são ilustrativas, e as imagens foram criadas com inteligência artificial.</p>
   <p id="vendedor" hidden></p>
   <p id="contato" hidden></p>
 </footer>

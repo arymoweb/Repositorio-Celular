@@ -20,22 +20,24 @@ Desenhadas para este produto, no mesmo traço da capa. Servem para a página, pa
 
 Os nomes, telefones e remédios das fichas são fictícios.
 
-## Fotos realistas geradas por IA
+## Fotos realistas geradas por IA (as que estão na página)
 
-Oito fotos foram geradas no Higgsfield (modelo Soul Cinema) e estão no histórico da conta. Para usar na página, baixe, salve **nesta pasta** com o nome abaixo e rode `node cuidando-em-casa/pagina-de-vendas/montar.cjs`. A foto entra sozinha no lugar da ilustração.
+Geradas no Higgsfield, modelo Soul Cinema. Os originais em 2048 px estão no histórico da conta; aqui ficam versões de 1600 px, prontas para uso.
 
-| Salvar como | Cena | Início do código no Higgsfield |
+| Arquivo | Cena | Ajuste feito |
 |---|---|---|
-| `hero.png` | Filha acordada na cama, de madrugada | `cae23117` |
-| `dor-1.png` | Mãos contando a cartela sob o abajur | `cfdab80c` |
-| `dor-2.png` | Gaveta bagunçada | `29f697ee` |
-| `dor-3.png` | Irmão confuso com as caixas de remédio | `9670d3a3` |
-| `dor-4.png` | Filha no hospital, sem saber responder | `7ccc3f85` |
-| `dor-5.png` | Branco na consulta | `9338707d` |
-| `resolucao-1.png` | Filha sorrindo com a pasta, mãe ao fundo | `e51c2412` |
-| `resolucao-3.png` | Irmão seguindo a ficha com calma | `c9737ffa` |
+| `hero.jpg` | Filha acordada de madrugada | clareada |
+| `dor-1.jpg` | Mãos contando a cartela | clareada |
+| `dor-2.jpg` | Gaveta bagunçada | clareada |
+| `dor-3.jpg` | Irmão sem saber qual é o remédio | clareada |
+| `dor-4.jpg` | Hospital, sem saber responder a alergia | letras falsas dos cartazes apagadas |
+| `dor-5.jpg` | Branco na consulta | letras falsas do quadro apagadas |
+| `resolucao-1.jpg` | Filha sorrindo com a pasta, mãe ao fundo | fichas reais do produto aplicadas na pasta |
+| `resolucao-3.jpg` | Irmão seguindo a ficha com calma | nenhum |
 
-Troque as cinco cenas de dor de uma vez, para não misturar foto com desenho. Antes de publicar, confira mãos, rostos e se não apareceu texto estranho em papéis e caixas.
+Para trocar uma foto, salve a nova com o mesmo nome e rode `node cuidando-em-casa/pagina-de-vendas/montar.cjs`. Se apagar a foto, a página volta a usar a ilustração. Troque as cinco cenas de dor juntas, para não misturar foto com desenho.
+
+O rosto da filha muda um pouco de uma foto para outra. Para ter sempre a mesma pessoa no vídeo, treine um personagem no Higgsfield antes de gerar as cenas.
 
 ## Prompts usados (em inglês, para refazer ou variar)
 
@@ -43,8 +45,12 @@ Troque as cinco cenas de dor de uma vez, para não misturar foto com desenho. An
 
 **Gaveta:** Photorealistic close-up from above of an open wooden kitchen drawer, messy and overfull: crumpled folded papers, loose blister packs, small plain unlabelled white medicine boxes, reading glasses, rubber bands, an old pen. Dim evening light, documentary style, 35mm. All papers and boxes blank. No text, no logos.
 
-**Hospital** (com a foto da filha como referência): The same woman at a hospital reception desk at night, anxious and lost for words, one hand on her forehead, a nurse with a clipboard waiting for her answer, her elderly mother in a wheelchair out of focus. Cool fluorescent light, 35mm. No text, no signs.
+**Hospital:** Wide photorealistic documentary still inside a hospital emergency reception, bright cool white fluorescent light, pale walls. A Brazilian woman, 45 years old, light brown skin, shoulder-length dark wavy hair with a few grey strands, plain t-shirt, stands at the reception counter looking lost and worried, searching inside her open handbag. A nurse in light blue scrubs holds a pen and a clipboard, waiting for her answer. In the background her elderly mother with white hair sits in a wheelchair. Medium wide shot, 35mm. No text, no signs.
 
-**Filha com a pasta** (com a mesma referência): The same woman, rested and gently smiling, soft sage green blouse, at a kitchen table with an open dark green folder. Her elderly mother with white hair by the window, out of focus. Bright morning light, cream and soft green tones, 35mm. Sheets with faint blank table lines, no readable text.
+**Consulta:** Wide photorealistic documentary still inside a doctor's office in daylight, white walls, plain desk with a stethoscope. The same description of the woman, beside her elderly mother with white hair. She looks up with a blank embarrassed expression, one hand touching her chin, an empty notepad in front of her. The doctor is seen from behind, out of focus. 35mm. No text.
+
+**Irmão confuso:** Photorealistic documentary still in a modest Brazilian kitchen in the evening, warm ceiling lamp. A Brazilian man, 42 years old, brown skin, short dark beard, plain t-shirt, at the counter confused, scratching his head, looking down at three completely blank white boxes and two silver blister packs, a smartphone next to them. His elderly mother waits at the table behind. 35mm. No text.
+
+**Filha com a pasta:** Bright warm photorealistic still, morning sunlight. A happy smiling Brazilian woman, 45 years old, same description, soft sage green blouse, at a wooden kitchen table with an open dark green binder full of white sheets, both hands resting on it. Her elderly mother by the sunny window with a coffee cup. Cream walls, soft green cabinets, potted plant. 35mm, high-key natural light. No text.
 
 **Irmão tranquilo:** A Brazilian man, 42 years old, brown skin, short dark beard, calmly reading a sheet on a clipboard in a bright modest kitchen, holding a glass of water, his elderly mother smiling at the table. Morning light, cream and soft green tones, 35mm. Blank table grid, no readable text.
