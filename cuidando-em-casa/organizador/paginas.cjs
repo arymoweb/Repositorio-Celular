@@ -48,7 +48,7 @@ const cena = `<svg class="cena" viewBox="0 -52 840 652" preserveAspectRatio="xMi
 <g fill="none" stroke="#2F5D46" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M318 460l5 6 10-12M313 481l5 6 10-12M308 503l5 6 10-12"/></g>
 <ellipse cx="700" cy="502" rx="72" ry="11" fill="#A87F4E" opacity=".45"/><path d="M728 432c44-6 46 44 0 44" fill="none" stroke="#D98C74" stroke-width="11"/><path d="M640 414H736V476c0 16-12 26-28 26H668c-16 0-28-10-28-26Z" fill="#D98C74"/><path d="M706 414h30V476c0 16-12 26-28 26h-14c10-20 12-52 12-88Z" fill="#C57860"/><ellipse cx="688" cy="414" rx="48" ry="9" fill="#7A4A33"/>
 <path d="M672 396c-14-18 12-26 0-46M702 396c-14-18 12-26 0-46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-<g transform="translate(612 526)"><rect x="4" y="8" width="200" height="50" rx="9" fill="#A87F4E" opacity=".45"/><rect width="200" height="48" rx="9" fill="#FFFDF5"/><g fill="#BBD3B4">${[0,1,2,3,4,5,6].map((i)=>`<rect x="${7+i*27}" y="7" width="24" height="34" rx="4"${i===2?' fill="#F3C969"':''}/>`).join('')}</g><g fill="#2F5D46" font-family="Nunito" font-weight="900" font-size="17" text-anchor="middle">${[...'STQQSSD'].map((d,i)=>`<text x="${19+i*27}" y="30">${d}</text>`).join('')}</g></g>
+<g transform="translate(612 526)"><rect x="4" y="8" width="200" height="50" rx="9" fill="#A87F4E" opacity=".45"/><rect width="200" height="48" rx="9" fill="#FFFDF5"/><g fill="#BBD3B4">${[0,1,2,3,4,5,6].map((i)=>`<rect x="${7+i*27}" y="7" width="24" height="34" rx="4"${i===2?' fill="#F3C969"':''}/>`).join('')}</g><g fill="#2F5D46" font-family="Nunito" font-weight="800" font-size="17" text-anchor="middle">${[...'STQQSSD'].map((d,i)=>`<text x="${19+i*27}" y="30">${d}</text>`).join('')}</g></g>
 </svg>`;
 
 const P = [];
@@ -168,13 +168,13 @@ P[14] = pg(14, 'Checklist da casa segura', 'Ande pela casa com esta folha na mã
 <div class="dica"><b>Comece pelo banheiro e pelo caminho até ele à noite.</b> Tirar tapete solto e deixar uma luz acesa não custa quase nada.</div>`);
 
 P[15] = pg(15, 'Para quem vai me substituir', 'Entregue ao irmão, à cuidadora ou à vizinha. E vá descansar sem culpa.', `
-<div>${l(c('Você vai cuidar de:', '', 'f2'), c('Pode chamar de:'))}${l(c('De (dia e hora):'), c('Até:'), c('Meu telefone:'))}</div>
-<div class="cresce" style="flex:5"><h2>Remédios neste período <small>dê só o que está escrito aqui</small></h2>${tab([['Hora', 14], ['Remédio e dose', 40], ['Como dar', 32], ['Dei', 14]], Array.from({ length: 5 }, () => ['', '', '', M()]))}</div>
-<div class="duas"><div class="bl"><h2>Comida e bebida</h2>${c('Pode:')}${c('Não pode:')}<div style="height:2mm"></div>${ck('Engasga fácil: vá devagar')}</div>
-<div class="bl"><h2>Banheiro e banho</h2>${cks('', ['Vai sozinho(a)', 'Precisa de ajuda', 'Usa fralda'])}${c('Trocar às:')}</div></div>
-<div class="duas"><div class="bl verde"><h2>O que acalma</h2>${c('')}${c('')}</div><div class="bl alerta"><h2>O que não fazer</h2>${c('')}${c('')}</div></div>
-<div><h2>Onde está</h2>${l(c('Remédios:'), c('Chave de casa:'))}${l(c('Fraldas e roupas:'), c('Ficha de emergência:'))}</div>
-<div class="cresce" style="flex:3"><h2>Como foi o período <small>quem substituiu escreve aqui</small></h2>${pauta()}</div>
+<div>${l(c('Você vai cuidar de:', 'Lourdes Andrade', 'f2'), c('Pode chamar de:', 'Dona Lu'))}${l(c('De (dia e hora):', 'sáb 9h'), c('Até:', 'sáb 21h30'), c('Meu telefone:', '90000-0001'))}</div>
+<div class="cresce" style="flex:5"><h2>Remédios neste período <small>dê só o que está escrito aqui</small></h2>${tab([['Hora', 14], ['Remédio e dose', 40], ['Como dar', 32], ['Dei', 14]], [['12h', 'Metformina 850 mg', 'junto do almoço', 1], ['19h', 'Metformina 850 mg', 'junto do jantar', 1], ['20h', 'Losartana 50 mg', 'com água', 1], ['21h', 'Sinvastatina 20 mg', 'com água', 1], ['', '', '', 0]].map((x) => [v(x[0]), v(x[1]), v(x[2]), M(x[3])]))}</div>
+<div class="duas"><div class="bl"><h2>Comida e bebida</h2>${c('Pode:', 'fruta, café sem açúcar')}${c('Não pode:', 'camarão, doce')}<div style="height:2mm"></div>${ck('Engasga fácil: vá devagar')}</div>
+<div class="bl"><h2>Banheiro e banho</h2>${cks('', [['Vai sozinho(a)', 1], 'Precisa de ajuda', 'Usa fralda'])}${c('Trocar às:')}</div></div>
+<div class="duas"><div class="bl verde"><h2>O que acalma</h2>${c('', 'Rádio ligado baixinho')}${c('', 'Falar dos netos')}</div><div class="bl alerta"><h2>O que não fazer</h2>${c('', 'Dar dipirona (alergia)')}${c('', 'Deixar sozinha no banho')}</div></div>
+<div><h2>Onde está</h2>${l(c('Remédios:', 'armário azul'), c('Chave de casa:', 'com a Neide'))}${l(c('Fraldas e roupas:', 'quarto'), c('Ficha de emergência:', 'geladeira'))}</div>
+<div class="cresce" style="flex:3"><h2>Como foi o período <small>quem substituiu escreve aqui</small></h2>${pauta('Almoçou bem. Dormiu das 14h às 15h.', 'Demos uma volta no quintal. Paulo')}</div>
 <div class="bl" style="background:var(--alerta);color:#fff;font-size:13pt;text-align:center"><b>Passou mal? Primeiro ligue 192. Depois, me ligue.</b></div>`);
 
 return P;

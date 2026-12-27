@@ -1,5 +1,8 @@
 @font-face{font-family:"Bree Serif";src:url(fontes/bree-serif-400.woff2) format("woff2");font-weight:400}
-@font-face{font-family:Nunito;src:url(fontes/nunito-variavel.woff2) format("woff2");font-weight:200 1000}
+@font-face{font-family:Nunito;src:url(fontes/nunito-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Nunito;src:url(fontes/nunito-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Nunito;src:url(fontes/nunito-700.woff2) format("woff2");font-weight:700}
+@font-face{font-family:Nunito;src:url(fontes/nunito-800.woff2) format("woff2");font-weight:800}
 @font-face{font-family:Caveat;src:url(fontes/caveat-600.woff2) format("woff2");font-weight:600}
 
 :root{
