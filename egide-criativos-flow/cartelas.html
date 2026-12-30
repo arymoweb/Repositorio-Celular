@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Égide · cartelas finais dos criativos</title>
+<style>
+@font-face { font-family: 'Cormorant'; font-weight: 600; src: url(../egide-posts/assets/fontes/cormorant-latin-600-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant'; font-weight: 600; font-style: italic; src: url(../egide-posts/assets/fontes/cormorant-latin-600-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 400; src: url(../egide-posts/assets/fontes/jost-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 500; src: url(../egide-posts/assets/fontes/jost-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Jost'; font-weight: 600; src: url(../egide-posts/assets/fontes/jost-latin-600-normal.woff2) format('woff2'); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #333; display: flex; flex-direction: column; gap: 60px; align-items: flex-start; }
+/* 1080x1920: tudo entre y 200 e y 1300, longe do texto e do botão que o Instagram põe em cima do anúncio */
+.arte { position: relative; overflow: hidden; width: 1080px; height: 1920px; flex: none; font-family: 'Jost'; color: #FBF7EF; isolation: isolate;
+  background: radial-gradient(90% 55% at 50% 30%, #223a5e 0%, #13223a 48%, #0A1322 100%); }
+.arte::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 90; opacity: .1; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.estrelas span { position: absolute; border-radius: 50%; background: #F6DFA6; }
+.logo { position: absolute; top: 210px; left: 50%; transform: translateX(-50%); height: 72px; }
+.arco { position: absolute; left: 50%; transform: translateX(-50%); top: 330px; width: 500px; height: 600px; border-radius: 250px 250px 30px 30px; padding: 5px;
+  background: linear-gradient(160deg, #F4DFA8, #B98A3A 45%, #E9C987 70%, #8C601B); box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); }
+.arco::before { content: ''; position: absolute; inset: -20px; border: 1.5px solid rgba(233,201,135,.42); border-radius: inherit; }
+.arco .dentro { position: relative; width: 100%; height: 100%; overflow: hidden; background: #FBF7EF; isolation: isolate; border-radius: inherit; }
+.arco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.nome { position: absolute; top: 975px; left: 0; right: 0; text-align: center; font: 600 70px/1 'Cormorant'; }
+.de { position: absolute; top: 1068px; left: 0; right: 0; text-align: center; font: 400 30px/1 'Jost'; color: rgba(251,247,239,.7); }
+.de s { text-decoration-thickness: 2px; }
+.preco { position: absolute; left: 0; right: 0; text-align: center; font: 600 104px/1 'Jost'; letter-spacing: -.02em; color: #F1D9A0; }
+.detalhe { position: absolute; left: 0; right: 0; text-align: center; font: 500 28px/1 'Jost'; color: rgba(251,247,239,.85); }
+.selos { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 12px; }
+.selos span { font: 500 23px/1 'Jost'; padding: 13px 18px 12px; border-radius: 99px; border: 1.5px solid rgba(233,201,135,.4); }
+.botao { position: absolute; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 14px; height: 84px; padding: 0 44px; border-radius: 99px; white-space: nowrap;
+  background: linear-gradient(180deg, #F1D9A0 0%, #D6AD5C 55%, #B88A3B 100%); color: #0E1A2B; font: 600 28px/1 'Jost'; letter-spacing: .06em; box-shadow: 0 14px 30px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.55); }
+.botao svg { width: 26px; height: 14px; }
+.economia { position: absolute; top: 316px; right: 138px; width: 196px; height: 196px; border-radius: 50%; display: grid; place-items: center; text-align: center; z-index: 5;
+  background: #7A1F2B; border: 4px solid #E9C987; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); transform: rotate(-8deg); font: 500 22px/1.15 'Jost'; }
+.economia b { display: block; font: 600 36px/1 'Jost'; margin-top: 6px; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="arte" id="cartela-1-colar-pentecostes">
+  <div class="estrelas" data-semente="5"></div>
+  <img class="logo" src="../egide-marca/egide-logo-horizontal-clara.svg" alt="">
+  <div class="arco"><div class="dentro"><img src="referencias/1-colar-pentecostes-produto.jpg" style="transform:translateY(-40px) scale(1.12);transform-origin:50% 62%"></div></div>
+  <div class="nome">Colar Pentecostes</div>
+  <div class="preco" style="top:1080px">R$ 129,90</div>
+  <div class="detalhe" style="top:1206px">Banho de ouro 24k · zircônias</div>
+  <div class="selos" style="top:1262px"><span>Antialérgico</span><span>2 anos de garantia</span><span>Envio em 1 dia útil</span></div>
+  <span class="botao" style="top:1352px">TOQUE EM COMPRAR AGORA <svg viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+</section>
+
+<section class="arte" id="cartela-2-kit-fe-completa">
+  <div class="estrelas" data-semente="9"></div>
+  <img class="logo" src="../egide-marca/egide-logo-horizontal-clara.svg" alt="">
+  <div class="arco"><div class="dentro"><img src="referencias/2-kit-fe-completa-produto.jpg" style="transform:scale(1.04)"></div></div>
+  <div class="economia"><div>economize<b>R$ 59,80</b></div></div>
+  <div class="nome">Kit Fé Completa</div>
+  <div class="de" style="top:1062px">Separadas: <s>R$ 229,70</s></div>
+  <div class="preco" style="top:1106px">R$ 169,90</div>
+  <div class="detalhe" style="top:1226px">Colar + pulseira + brinco · banho de ouro 24k</div>
+  <div class="selos" style="top:1280px"><span>Antialérgico</span><span>2 anos de garantia</span><span>Envio em 1 dia útil</span></div>
+  <span class="botao" style="top:1370px">TOQUE EM COMPRAR AGORA <svg viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+</section>
+
+<section class="arte" id="cartela-3-colar-sopro-de-luz">
+  <div class="estrelas" data-semente="14"></div>
+  <img class="logo" src="../egide-marca/egide-logo-horizontal-clara.svg" alt="">
+  <div class="arco"><div class="dentro">
+    <img src="referencias/3-colar-sopro-de-luz-dourado-produto.jpg" style="width:62%;left:-6%;transform:translateY(-10px) scale(1.25);transform-origin:50% 66%;object-position:50% 50%">
+    <img src="referencias/3-colar-sopro-de-luz-prateado-produto.jpg" style="width:62%;left:44%;transform:translateY(50px) scale(1.15);transform-origin:50% 66%;object-position:50% 50%">
+  </div></div>
+  <div class="nome">Colar Sopro de Luz</div>
+  <div class="preco" style="top:1080px">R$ 99,90</div>
+  <div class="detalhe" style="top:1206px">Dourado ou prateado · leve 2 por R$ 159,90</div>
+  <div class="selos" style="top:1262px"><span>Antialérgico</span><span>2 anos de garantia</span><span>Envio em 1 dia útil</span></div>
+  <span class="botao" style="top:1352px">TOQUE EM COMPRAR AGORA <svg viewBox="0 0 22 12"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+</section>
+
+<script>
+function aleatorio(s) { s = s * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+document.querySelectorAll('.estrelas').forEach((c) => {
+  const r = aleatorio(+c.dataset.semente);
+  for (let i = 0; i < 130; i++) {
+    const s = document.createElement('span'), t = 1 + r() * r() * 4;
+    Object.assign(s.style, { left: r() * 1080 + 'px', top: r() * 1920 + 'px', width: t + 'px', height: t + 'px', opacity: (.2 + r() * .6).toFixed(2), boxShadow: t > 3 ? `0 0 ${t * 3}px rgba(246,223,166,.8)` : 'none' });
+    c.appendChild(s);
+  }
+});
+</script>
+</body>
+</html>
